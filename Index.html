@@ -1,0 +1,964 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chisme - El podcast que necesitabas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #6cb848f7;
+            --secondary-purple: #7c3aed;
+            --accent-green: #8f0acdf6;
+            --dark-maroon: #4a0404;
+            --text-dark: #00f2ff;
+            --text-light: #e107edc7;
+            --bg-light: #1577d9;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(170, 235, 18, 0.989);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-maroon);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .btn-primary {
+            background: var(--accent-green);
+            color: rgb(33, 219, 29);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(168, 185, 16, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, #1a56db 0%, #7c3aed 100%);
+            padding: 6rem 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: rgba(162, 190, 49, 0.1);
+            border-radius: 50%;
+            top: -200px;
+            right: -100px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(83, 190, 73, 0.05);
+            border-radius: 50%;
+            bottom: -100px;
+            left: 10%;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .microphone {
+            width: 300px;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+        }
+
+        /* Episodes Section */
+        .episodes {
+            padding: 5rem 5%;
+            background: var(--bg-light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark-maroon);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--accent-green);
+            border-radius: 2px;
+        }
+
+        .episodes-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .episode-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .episode-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .episode-image {
+            width: 100%;
+            height: 180px;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .episode-card:nth-child(1) .episode-image {
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+        }
+
+        .episode-card:nth-child(2) .episode-image {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+        }
+
+        .episode-card:nth-child(3) .episode-image {
+            background: linear-gradient(135deg, #10b981, #7f1d1d);
+        }
+
+        .episode-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-maroon);
+        }
+
+        .episode-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--bg-light);
+            padding: 1rem;
+            border-radius: 50px;
+        }
+
+        .play-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: none;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: var(--accent-green);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .duration {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Hosts Section */
+        .hosts {
+            padding: 5rem 5%;
+        }
+
+        .hosts-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .host-card {
+            text-align: center;
+            padding: 2rem;
+            transition: transform 0.3s;
+        }
+
+        .host-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .host-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .host-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .quote-icon {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--accent-green);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .host-card:nth-child(2) .quote-icon {
+            background: #8b5cf6;
+        }
+
+        .host-card:nth-child(3) .quote-icon {
+            background: var(--accent-green);
+        }
+
+        .host-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark-maroon);
+            margin-bottom: 0.25rem;
+        }
+
+        .host-role {
+            color: var(--accent-green);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .host-bio {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 5%;
+            background: var(--bg-light);
+        }
+
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent-green);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            color: var(--dark-maroon);
+            font-size: 1rem;
+        }
+
+        .author-info span {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #10b981 0%, #7f1d1d 100%);
+            padding: 5rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before,
+        .cta::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .cta::before {
+            top: -200px;
+            left: -100px;
+        }
+
+        .cta::after {
+            bottom: -200px;
+            right: -100px;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .platforms {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .platform-btn {
+            background: white;
+            color: var(--text-dark);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-maroon);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-green);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .microphone {
+                width: 200px;
+            }
+
+            .episodes-grid,
+            .hosts-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Chisme</a>
+            <ul class="nav-links">
+                <li><a href="#episodios">Episodios</a></li>
+                <li><a href="#anfitriones">Anfitriones</a></li>
+                <li><a href="#comunidad">Comunidad</a></li>
+                <li><a href="#" class="btn-primary">Escuchar Ahora</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>El chisme que no sabías que necesitabas.</h1>
+                <p>Cada semana, conversaciones sin filtro con las mentes más interesantes. Música, cultura, historias y todo lo que está en el aire.</p>
+                <a href="#" class="btn-primary">Escucha el Último Episodio</a>
+            </div>
+            <div class="hero-image">
+                <svg class="microphone" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="micGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="100" cy="60" r="40" fill="url(#micGrad)" opacity="0.3"/>
+                    <rect x="65" y="50" width="70" height="80" rx="35" fill="url(#micGrad)"/>
+                    <rect x="60" y="130" width="80" height="20" rx="10" fill="#4a0404"/>
+                    <rect x="70" y="150" width="60" height="100" rx="5" fill="#4a0404"/>
+                    <path d="M 50 250 Q 100 280 150 250" stroke="#4a0404" stroke-width="8" fill="none" stroke-linecap="round"/>
+                    <line x1="100" y1="250" x2="100" y2="300" stroke="#4a0404" stroke-width="8"/>
+                    <circle cx="100" cy="60" r="35" fill="none" stroke="#10b981" stroke-width="2" opacity="0.5">
+                        <animate attributeName="r" values="35;45;35" dur="2s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.5;0;0.5" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Episodes Section -->
+    <section class="episodes" id="episodios">
+        <h2 class="section-title">Últimos Episodios</h2>
+        <div class="episodes-grid">
+            <div class="episode-card fade-in">
+                <div class="episode-image">
+                    <i class="fas fa-broadcast-tower"></i>
+                </div>
+                <h3 class="episode-title">La Verdad Detrás del Éxito</h3>
+                <p class="episode-desc">Conversamos con artistas que están rompiendo esquemas y redefiniendo la industria musical.</p>
+                <div class="audio-player">
+                    <button class="play-btn" onclick="togglePlay(this)">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                    <span class="duration">45:23</span>
+                </div>
+            </div>
+
+            <div class="episode-card fade-in">
+                <div class="episode-image">
+                    <i class="fas fa-microphone-alt"></i>
+                </div>
+                <h3 class="episode-title">Cultura y Tendencias</h3>
+                <p class="episode-desc">Exploramos las tendencias que están moldeando nuestra generación y el futuro del entretenimiento.</p>
+                <div class="audio-player">
+                    <button class="play-btn" onclick="togglePlay(this)">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                    <span class="duration">52:10</span>
+                </div>
+            </div>
+
+            <div class="episode-card fade-in">
+                <div class="episode-image">
+                    <i class="fas fa-headphones"></i>
+                </div>
+                <h3 class="episode-title">Historias Sin Filtro</h3>
+                <p class="episode-desc">Las conversaciones más honestas con personas que tienen algo importante que decir.</p>
+                <div class="audio-player">
+                    <button class="play-btn" onclick="togglePlay(this)">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                    <span class="duration">38:45</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hosts Section -->
+    <section class="hosts" id="anfitriones">
+        <h2 class="section-title">Las Voces Detrás del Chisme</h2>
+        <div class="hosts-grid">
+            <div class="host-card fade-in">
+                <div class="host-image">
+                    <img src="https://i.pravatar.cc/300?img=1" alt="María González">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                </div>
+                <h3 class="host-name">María González</h3>
+                <p class="host-role">Co-fundadora & Host</p>
+                <p class="host-bio">Apasionada por las historias auténticas y las conversaciones que importan. 5 años en radio y podcasting.</p>
+            </div>
+
+            <div class="host-card fade-in">
+                <div class="host-image">
+                    <img src="https://i.pravatar.cc/300?img=11" alt="Carlos Méndez">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                </div>
+                <h3 class="host-name">Carlos Méndez</h3>
+                <p class="host-role">Co-fundador & Host</p>
+                <p class="host-bio">Periodista cultural con un amor por la música y las tendencias. Siempre buscando el próximo gran tema.</p>
+            </div>
+
+            <div class="host-card fade-in">
+                <div class="host-image">
+                    <img src="https://i.pravatar.cc/300?img=5" alt="Ana Rodríguez">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                </div>
+                <h3 class="host-name">Ana Rodríguez</h3>
+                <p class="host-role">Productora & Host</p>
+                <p class="host-bio">Creativa digital que ama conectar con la audiencia. Especialista en contenido viral y engagement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="comunidad">
+        <h2 class="section-title">Lo Que Dice Nuestra Comunidad</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">Este podcast cambió mi forma de ver la cultura pop. Las conversaciones son reales, sin poses. ¡Lo escucho religiosamente!</p>
+                <div class="testimonial-author">
+                    <img src="https://i.pravatar.cc/100?img=3" alt="Diego Ramírez" class="author-avatar">
+                    <div class="author-info">
+                        <h4>Diego Ramírez</h4>
+                        <span>@diegoram</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">Finalmente un podcast que habla mi idioma. Fresco, honesto y súper entretenido. No me pierdo ningún episodio.</p>
+                <div class="testimonial-author">
+                    <img src="https://i.pravatar.cc/100?img=9" alt="Sofía Torres" class="author-avatar">
+                    <div class="author-info">
+                        <h4>Sofía Torres</h4>
+                        <span>@sofitorres</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">La producción es increíble y los temas siempre están on point. Esto es exactamente lo que necesitábamos en español.</p>
+                <div class="testimonial-author">
+                    <img src="https://i.pravatar.cc/100?img=13" alt="Javier Morales" class="author-avatar">
+                    <div class="author-info">
+                        <h4>Javier Morales</h4>
+                        <span>@javimoral</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>¿Listo para el Chisme?</h2>
+        <p>Únete a nuestra comunidad y no te pierdas ninguna conversación. Disponible en todas las plataformas.</p>
+        <div class="platforms">
+            <a href="#" class="platform-btn">
+                <i class="fab fa-spotify"></i>
+                Spotify
+            </a>
+            <a href="#" class="platform-btn">
+                <i class="fab fa-apple"></i>
+                Apple Podcasts
+            </a>
+            <a href="#" class="platform-btn">
+                <i class="fab fa-youtube"></i>
+                YouTube
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Chisme</h3>
+                <p>El podcast que todos están escuchando. Conversaciones sin filtro, cada semana.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Episodios</a></li>
+                    <li><a href="#">Anfitriones</a></li>
+                    <li><a href="#">Comunidad</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-spotify"></i></a>
+                    <a href="#"><i class="fab fa-apple"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Chisme Podcast. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Audio player functionality
+        function togglePlay(btn) {
+            const icon = btn.querySelector('i');
+            const progress = btn.nextElementSibling.querySelector('.progress');
+            
+            if (icon.classList.contains('fa-play')) {
+                icon.classList.remove('fa-play');
+                icon.classList.add('fa-pause');
+                
+                // Simulate progress
+                let width = 0;
+                const interval = setInterval(() => {
+                    if (width >= 100) {
+                        clearInterval(interval);
+                        icon.classList.remove('fa-pause');
+                        icon.classList.add('fa-play');
+                        width = 0;
+                    } else {
+                        width += 0.5;
+                        progress.style.width = width + '%';
+                    }
+                }, 100);
+                
+                btn.dataset.interval = interval;
+            } else {
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-play');
+                clearInterval(btn.dataset.interval);
+            }
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
